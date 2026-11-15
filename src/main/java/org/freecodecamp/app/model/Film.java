@@ -24,15 +24,15 @@ public class Film {
     private String title;
 
     @Lob
-    @Column(name = "description")
+    @Column(name = "description", columnDefinition = "text")
     private String description;
 
-    @Column(name = "release_year")
+    @Column(name = "release_year", columnDefinition = "year")
     private Integer releaseYear;
 
     @NotNull
     @ColumnDefault("3")
-    @Column(name = "rental_duration", nullable = false)
+    @Column(name = "rental_duration", nullable = false, columnDefinition = "tinyint unsigned")
     private Short rentalDuration;
 
     @NotNull
@@ -54,7 +54,7 @@ public class Film {
     private String rating;
 
     @Lob
-    @Column(name = "special_features", columnDefinition = "enum('Trailers', 'Commentaries', 'Deleted Scenes', 'Behind the Scenes')")
+    @Column(name = "special_features", columnDefinition = "set('Trailers', 'Commentaries', 'Deleted Scenes', 'Behind the Scenes')")
     private String specialFeatures;
 
     @NotNull
