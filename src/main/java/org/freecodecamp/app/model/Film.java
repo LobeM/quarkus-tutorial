@@ -13,6 +13,15 @@ import java.util.List;
 @Entity
 @Table(name = "film", schema = "sakila")
 public class Film {
+
+    public Film() {}
+
+    public Film(Short id, String title, Short length) {
+        this.id = id;
+        this.title = title;
+        this.length = length;
+    }
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "film_id", nullable = false)
